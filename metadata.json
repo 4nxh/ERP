@@ -1,5 +1,5 @@
 {
   "name": "UniSync Student ERP",
-  "description": "A high-fidelity, minimalist student super-app featuring an AI Academic Co-Pilot, schedule management, and campus utilities.",
+  "description": "A student ERP prototype with schedule management, attendance, academics, notices and campus utilities.",
   "requestFramePermissions": []
 }

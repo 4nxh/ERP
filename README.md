@@ -2,7 +2,7 @@
 
 **Live app:** https://erp-nu-five.vercel.app/
 
-UniSync is a student ERP prototype for Noida International University students. It brings the everyday parts of student life into one app: today's classes, attendance, academics, deadlines, notices, fees, syllabus, and a digital ID, with an AI academic co-pilot on top.
+UniSync is a student ERP prototype for Noida International University students. It brings the everyday parts of student life into one app: today's classes, attendance, academics, deadlines, notices, fees, syllabus, and a digital ID.
 
 The app opens on a student login screen with a student ID and OTP flow, then moves into a dashboard built around the student's day.
 
@@ -15,7 +15,6 @@ The app opens on a student login screen with a student ID and OTP flow, then mov
 - **Quick actions** for attendance, fee payment, syllabus, support, assignments, and exams, plus cards for hackathons, internships, workshops, and campus events
 - **Student profile** with programme, department, semester, and contact details
 - **Fees, syllabus, and digital ID** views available as focused modals
-- **AI Academic Co-Pilot** chat for help with schedule, study planning, grades, and campus resources, powered by Gemini
 - **Personal touches** including dark mode and greetings in English, Hindi, French, Spanish, Chinese, and Arabic
 
 ## Current state
@@ -39,5 +38,4 @@ npm run build
 
 - **Frontend:** React, TypeScript, and Vite
 - **Styling:** Tailwind CSS with Lucide icons
-- **AI:** Google Gemini through the `@google/genai` package
 - **Deployment:** Vercel

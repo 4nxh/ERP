@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle2, MapPin, Sparkles, Coffee, Clock, Calendar, CheckCircle, XCircle } from 'lucide-react';
+import { CheckCircle2, MapPin, Coffee, Clock, Calendar, CheckCircle, XCircle } from 'lucide-react';
 import { ClassSession } from '../types';
 
 interface HeroSectionProps {
     currentClass: ClassSession | null;
     todayClasses?: ClassSession[];
     attendance: number;
-    onOpenAi: () => void;
 }
 
 // Helper to parse time string "11:00 AM" to Date object for today
@@ -20,7 +19,7 @@ const parseTime = (timeStr: string): Date => {
     return date;
 };
 
-const HeroSection: React.FC<HeroSectionProps> = ({ currentClass, todayClasses = [], attendance, onOpenAi }) => {
+const HeroSection: React.FC<HeroSectionProps> = ({ currentClass, todayClasses = [], attendance }) => {
     const [isCheckedIn, setIsCheckedIn] = useState(false);
     const [progress, setProgress] = useState(0);
     const [timeRemaining, setTimeRemaining] = useState('');

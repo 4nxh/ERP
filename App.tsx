@@ -5,7 +5,6 @@ import QuickActions from './components/QuickActions';
 import DeadlineCard from './components/DeadlineCard';
 import Sidebar from './components/Sidebar';
 import BottomNavigation from './components/BottomNavigation';
-import AiAssistant from './components/AiAssistant';
 import AttendanceSection from './components/AttendanceSection';
 import LoginPage from './components/LoginPage';
 import FeesModal from './components/FeesModal';
@@ -13,7 +12,7 @@ import StudentProfile from './components/StudentProfile';
 import SyllabusModal from './components/SyllabusModal';
 import AcademicsPage from './components/AcademicsPage';
 import { CURRENT_USER, TODAY_CLASSES, UPCOMING_DEADLINES } from './constants';
-import { MessageSquarePlus, Sun, Calendar, Moon, Bell, FileText, Download, Globe, Check, ChevronRight, ChevronDown } from 'lucide-react';
+import { Sun, Calendar, Moon, Bell, FileText, Download, Globe, Check, ChevronRight, ChevronDown } from 'lucide-react';
 import { ClassSession } from './types';
 
 // Notice interface and data
@@ -84,7 +83,6 @@ const parseTime = (timeStr: string): Date => {
 const App: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState('home');
-  const [isAiOpen, setIsAiOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const [currentClass, setCurrentClass] = useState<ClassSession | null>(null);
   const [notices, setNotices] = useState<Notice[]>(INITIAL_NOTICES);
@@ -273,7 +271,6 @@ const App: React.FC = () => {
                         currentClass={currentClass}
                         todayClasses={TODAY_CLASSES}
                         attendance={85}
-                        onOpenAi={() => setIsAiOpen(true)}
                       />
                     </div>
                     <QuickActions onActionTrigger={handleQuickAction} />
@@ -522,17 +519,6 @@ const App: React.FC = () => {
         </main>
       </div>
 
-      {/* Floating Chat Trigger if Closed - Hidden on Mobile to avoid clash with nav, or moved up */}
-      {!isAiOpen && (
-        <button
-          onClick={() => setIsAiOpen(true)}
-          className="fixed bottom-24 md:bottom-8 right-4 md:right-8 w-12 h-12 md:w-14 md:h-14 bg-blue-600 hover:bg-blue-700 dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900 text-white rounded-full shadow-xl shadow-blue-500/30 dark:shadow-none flex items-center justify-center transition-all hover:scale-105 z-40"
-        >
-          <MessageSquarePlus size={20} className="md:w-6 md:h-6" />
-        </button>
-      )}
-
-      <AiAssistant isOpen={isAiOpen} onClose={() => setIsAiOpen(false)} />
       <FeesModal isOpen={showFeesModal} onClose={() => setShowFeesModal(false)} />
       <SyllabusModal
         isOpen={showSyllabusModal}
